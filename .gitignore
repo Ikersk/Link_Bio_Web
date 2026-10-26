@@ -1,3 +1,8 @@
+assets/external/
+.web
+*.db
+*.py[cod]
+.states
 # Python-generated files
 __pycache__/
 *.py[oc]
