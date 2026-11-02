@@ -1,9 +1,27 @@
 import reflex as rx
+import pythonweb.styles.styles as styles
+
 
 def link_button(text: str,url: str) -> rx.Component:
     return rx.link(
-        rx.button(text),
+        rx.button(
+            rx.hstack(
+                rx.icon(
+                    tag="arrow_big_right_dash",
+                    height=styles.Size.LARGE.value,
+                    width=styles.Size.LARGE.value,
+                ),
+                rx.vstack(
+                    rx.text(text,style=styles.button_title_styles),
+                    rx.text(url,style=styles.button_body_styles),
+                ),
+                width="100%",
+                align="center",
+            ),
+            color_scheme="mint",
+        ),
         href=url,
-        is_external=True
+        is_external=True,
+        width="100%"
     )
         

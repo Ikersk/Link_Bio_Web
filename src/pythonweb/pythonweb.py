@@ -3,6 +3,8 @@ from pythonweb.components.nav_bar import navbar
 from pythonweb.views.header.header import header
 from pythonweb.views.links.links import links
 from pythonweb.components.footer import footer
+import pythonweb.styles.styles as styles
+
 
 class State(rx.State):
     pass
@@ -14,16 +16,12 @@ def index() -> rx.Component:
             rx.vstack(
                 header(),  
                 links(),
-                max_width="600px",
-                width="100%",
-                margin_y="20px",
-                direction="column",
-                align="center",
-                justify="center",
+                max_width=styles.MAX_WIDTH,
+                margin_top=styles.Size.MEDIUM.value,
             )
         ),
         footer()
     )
 
-app = rx.App()
+app = rx.App(style=styles.BASE_STYLES)
 app.add_page(index)
