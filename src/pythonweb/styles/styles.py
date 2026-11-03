@@ -1,9 +1,10 @@
 from enum import Enum
 import reflex as rx
-
+import pythonweb.styles.colors as colors
+import pythonweb.styles.fonts as fonts
 
 #constants
-MAX_WIDTH = "450px"
+MAX_WIDTH = "700px"
 
 #sizes for spacing
 class Size(Enum):
@@ -18,28 +19,58 @@ class Size(Enum):
 #Styles
 
 BASE_STYLES = {
+    "font_family": fonts.FontFamily.DEFAULT.value,
+    "background_color": colors.Color.BACKGROUND.value,
     rx.button: {
         "width": "100%",
         "height": "100%",
         "padding": Size.SMALL.value,
         "border_radius": Size.MEDIUM.value,
+        "background_color": colors.Color.CONTENT.value,
+        "color": colors.TextColor.HEADER.value,
+        "_hover": {
+            "background_color": colors.Color.PRIMARY.value,
+            "font_family": fonts.FontFamily.DEFAULT.value
+        },
     }
 }
+
+navbar_title_styles = dict(
+    font_size=Size.LARGE.value,
+    font_weight="bold",
+    font_family=fonts.FontFamily.DEFAULT.value,
+    )
 
 title_styles = dict(
     font_size=Size.LARGE.value,
     font_weight="bold",
     width="100%",
     padding_top=Size.MEDIUM.value,
+    color=colors.TextColor.HEADER.value,
+    font_family=fonts.FontFamily.DEFAULT.value,
 )
 
 button_title_styles = dict(
     font_size=Size.LARGE.value,
     font_weight="bold",
+    color=colors.TextColor.HEADER.value,
+    font_family=fonts.FontFamily.DEFAULT.value,
 )
-
 
 button_body_styles = dict(
     font_size=Size.MEDIUM.value,
     font_weight="normal",
+    color=colors.TextColor.BODY.value,
+    font_family=fonts.FontFamily.DEFAULT.value,
 )
+
+# BASE APP THEME
+
+BASE_THEME = {
+    rx.theme: {
+        "appearance": "light",
+        "has_background": True,
+        "radius": "large",
+        "accent_color": "teal",
+    }
+}
