@@ -8,7 +8,6 @@ def footer() -> rx.Component:
                  box_size="50px",
                  height=Size.EXXXTRA_LARGE.value,
                  width=Size.EXXXTRA_LARGE.value,
-                 alt="Logo de Iker Echeverria",
                  ),
         rx.text(f"© {datetime.datetime.now().year} Iker Echeverria. All rights reserved.", 
         font_size=Size.MEDIUM.value, 

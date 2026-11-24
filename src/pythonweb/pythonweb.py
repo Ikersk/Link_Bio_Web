@@ -6,8 +6,8 @@ from pythonweb.components.footer import footer
 import pythonweb.styles.styles as styles
 
 
-class State(rx.State):
-    pass
+#class State(rx.State):
+#   pass
 
 def index() -> rx.Component:
     return rx.box(

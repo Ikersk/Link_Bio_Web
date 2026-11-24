@@ -61,8 +61,6 @@ button_title_styles = dict(
     font_weight=fonts.FontWeight.BOLD.value,
     color=colors.TextColor.HEADER.value,
     font_family=fonts.FontFamily.DEFAULT.value,
-    text_align="left",
-    width="100%",
 )
 
 button_body_styles = dict(
@@ -70,8 +68,6 @@ button_body_styles = dict(
     font_weight=fonts.FontWeight.NORMAL.value,
     color=colors.TextColor.BODY.value,
     font_family=fonts.FontFamily.DEFAULT.value,
-    text_align="left",
-    width="100%",
 )
 
 # BASE APP THEME

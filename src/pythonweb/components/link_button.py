@@ -35,8 +35,6 @@ def link_button(text: str,url: str,image: str) -> rx.Component:
                     margin="0",
                     min_width="0",
                     width="100%",
-                    align_items="start",
-                    text_align="left",
                 ),
                 width="100%",
                 align="center",
@@ -46,7 +44,6 @@ def link_button(text: str,url: str,image: str) -> rx.Component:
         ),
         href=url,
         is_external=True,
-        aria_label=f"Abrir {text}",
         width="100%"
     )
         
