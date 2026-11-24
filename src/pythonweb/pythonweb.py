@@ -37,7 +37,7 @@ app = rx.App(
 app.add_page(index,
             title="Iker Echeverria - Software Engineer",
             description="Portfolio of Iker Echeverria, a software engineer with experience in web development, machine learning, and data analysis.",
-            image="https://ikerech.com/static/media/foto.1e3f4b2c.jpeg",
+            image="https://ikerech.com/foto.jpeg",
             meta=[
                 {"name": "theme_color", "content": "#141414"},
                 {"name": "robots", "content": "index, follow"},
@@ -49,6 +49,6 @@ app.add_page(index,
                 {"name": "twitter:card", "content": "summary_large_image"},
                 {"name": "twitter:title", "content": "Iker Echeverria - Software Engineer"},
                 {"name": "twitter:description", "content": "Portfolio of Iker Echeverria, a software engineer with experience in web development, machine learning, and data analysis."},
-                {"name": "twitter:image", "content": "https://ikerech.com/static/media/foto.1e3f4b2c.jpeg"},
+                {"name": "twitter:image", "content": "https://ikerech.com/foto.jpeg"},
             ],
             )
