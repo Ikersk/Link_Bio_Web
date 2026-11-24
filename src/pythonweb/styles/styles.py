@@ -26,6 +26,7 @@ STYLESHEETS = [
 BASE_STYLES = {
     "font_family": fonts.FontFamily.DEFAULT.value,
     "background_color": colors.Color.BACKGROUND.value,
+    "box_sizing": "border-box",
     rx.button: {
         "width": "100%",
         "height": "100%",
@@ -56,10 +57,12 @@ title_styles = dict(
 )
 
 button_title_styles = dict(
-    font_size=Size.LARGE.value,
+    font_size=[Size.MEDIUM.value, Size.DEFAULT.value, Size.LARGE.value],
     font_weight=fonts.FontWeight.BOLD.value,
     color=colors.TextColor.HEADER.value,
     font_family=fonts.FontFamily.DEFAULT.value,
+    text_align="left",
+    width="100%",
 )
 
 button_body_styles = dict(
@@ -67,6 +70,8 @@ button_body_styles = dict(
     font_weight=fonts.FontWeight.NORMAL.value,
     color=colors.TextColor.BODY.value,
     font_family=fonts.FontFamily.DEFAULT.value,
+    text_align="left",
+    width="100%",
 )
 
 # BASE APP THEME

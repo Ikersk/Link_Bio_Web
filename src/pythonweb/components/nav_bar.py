@@ -10,7 +10,12 @@ def navbar() -> rx.Component:
         ),
         position="sticky",
         bg=Color.CONTENT.value,
-        padding_x=styles.Size.DEFAULT.value,
+        width="100%",
+        padding_x=[
+            styles.Size.MEDIUM.value,
+            styles.Size.DEFAULT.value,
+            styles.Size.DEFAULT.value,
+        ],
         padding_y=styles.Size.MEDIUM.value,
         z_index="1000",
         top=0,

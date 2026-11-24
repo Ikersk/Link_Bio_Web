@@ -17,6 +17,13 @@ def index() -> rx.Component:
                 header(),  
                 links(),
                 max_width=styles.MAX_WIDTH,
+                width="100%",
+                padding_x=[
+                    styles.Size.MEDIUM.value,
+                    styles.Size.DEFAULT.value,
+                    styles.Size.DEFAULT.value,
+                ],
+                padding_y=styles.Size.MEDIUM.value,
                 margin_top=styles.Size.MEDIUM.value,
             )
         ),
@@ -28,7 +35,7 @@ app = rx.App(
     stylesheets=styles.STYLESHEETS,
 )
 app.add_page(index,
-              title="Iker Echeverria - Software Engineer",
-              description="Portfolio of Iker Echeverria, a software engineer with experience in web development, machine learning, and data analysis.",
-              image="https://ikerech.com/static/media/foto.1e3f4b2c.jpeg",
-              )
+            title="Iker Echeverria - Software Engineer",
+            description="Portfolio of Iker Echeverria, a software engineer with experience in web development, machine learning, and data analysis.",
+            image="https://ikerech.com/static/media/foto.1e3f4b2c.jpeg",
+            )
