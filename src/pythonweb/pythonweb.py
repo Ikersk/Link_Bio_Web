@@ -1,7 +1,7 @@
 import reflex as rx
 from pythonweb.components.nav_bar import navbar
-from pythonweb.views.header.header import header
-from pythonweb.views.links.links import links
+from pythonweb.views.header import header
+from pythonweb.views.links import links
 from pythonweb.components.footer import footer
 import pythonweb.styles.styles as styles
 
@@ -38,4 +38,17 @@ app.add_page(index,
             title="Iker Echeverria - Software Engineer",
             description="Portfolio of Iker Echeverria, a software engineer with experience in web development, machine learning, and data analysis.",
             image="https://ikerech.com/static/media/foto.1e3f4b2c.jpeg",
+            meta=[
+                {"name": "theme_color", "content": "#141414"},
+                {"name": "robots", "content": "index, follow"},
+                {"property": "og:type", "content": "website"},
+                {"property": "og:url", "content": "https://ikerech.com/"},
+                {"property": "og:title", "content": "Iker Echeverria - Software Engineer"},
+                {"property": "og:description", "content": "Portfolio of Iker Echeverria, a software engineer with experience in web development, machine learning, and data analysis."},
+                {"property": "og:site_name", "content": "Iker Echeverria - Software Engineer"},
+                {"name": "twitter:card", "content": "summary_large_image"},
+                {"name": "twitter:title", "content": "Iker Echeverria - Software Engineer"},
+                {"name": "twitter:description", "content": "Portfolio of Iker Echeverria, a software engineer with experience in web development, machine learning, and data analysis."},
+                {"name": "twitter:image", "content": "https://ikerech.com/static/media/foto.1e3f4b2c.jpeg"},
+            ],
             )
