@@ -4,6 +4,7 @@ from pythonweb.components.link_icon import link_icon
 from pythonweb.components.info_text import info_text
 from pythonweb.styles.colors import TextColor
 import pythonweb.styles.colors as style
+from pythonweb.styles.fonts import FontFamily, FontWeight
 
 
 def header() -> rx.Component:
@@ -21,17 +22,21 @@ def header() -> rx.Component:
                                   ),
                         rx.vstack(
                                 rx.text("Iker Echeverria", 
-                                        font_size=styles.Size.LARGE.value, 
-                                        font_weight="bold"),
-                                rx.text("Software Engineer",),
+                                        font_size=styles.Size.EXTRA_LARGE.value, 
+                                        font_weight=FontWeight.BOLD.value,
+                                        font_family=FontFamily.HEADER.value),
+                                rx.text("Software Engineer",
+                                        font_size=styles.Size.MEDIUM.value, 
+                                        font_weight=FontWeight.NORMAL.value,
+                                        font_family=FontFamily.HEADER.value),
                                 rx.hstack(
                                 link_icon("https://www.linkedin.com/in/iker-echeverria/", style.Color.PRIMARY.value, "linkedin.svg"),
                                 link_icon("https://github.com/iker-echeverria", style.Color.PRIMARY.value, "github.svg"),
                                 link_icon("https://www.instagram.com/iker.echeverria/", style.Color.PRIMARY.value, "instagram.svg"),
                                 link_icon("https://twitter.com/Ikersk", style.Color.PRIMARY.value, "twtter.svg"),
-                                spacing="2",
+                                spacing="3",
                             ),
-                            spacing="2",
+                            spacing="1",
                         ),
                         spacing="5",
                 ),

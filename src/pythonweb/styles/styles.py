@@ -16,8 +16,13 @@ class Size(Enum):
     EXXXTRA_LARGE = "4em"
 
 
-#Styles
+STYLESHEETS = [
+    "https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap",
+]
 
+#Styles
 BASE_STYLES = {
     "font_family": fonts.FontFamily.DEFAULT.value,
     "background_color": colors.Color.BACKGROUND.value,
@@ -37,29 +42,29 @@ BASE_STYLES = {
 
 navbar_title_styles = dict(
     font_size=Size.LARGE.value,
-    font_weight="bold",
-    font_family=fonts.FontFamily.DEFAULT.value,
+    font_weight=fonts.FontWeight.BOLD.value,
+    font_family=fonts.FontFamily.HEADER.value,
     )
 
 title_styles = dict(
     font_size=Size.LARGE.value,
-    font_weight="bold",
+    font_weight=fonts.FontWeight.BOLD.value,
     width="100%",
     padding_top=Size.MEDIUM.value,
     color=colors.TextColor.HEADER.value,
-    font_family=fonts.FontFamily.DEFAULT.value,
+    font_family=fonts.FontFamily.HEADER.value,
 )
 
 button_title_styles = dict(
     font_size=Size.LARGE.value,
-    font_weight="bold",
+    font_weight=fonts.FontWeight.BOLD.value,
     color=colors.TextColor.HEADER.value,
     font_family=fonts.FontFamily.DEFAULT.value,
 )
 
 button_body_styles = dict(
     font_size=Size.MEDIUM.value,
-    font_weight="normal",
+    font_weight=fonts.FontWeight.NORMAL.value,
     color=colors.TextColor.BODY.value,
     font_family=fonts.FontFamily.DEFAULT.value,
 )

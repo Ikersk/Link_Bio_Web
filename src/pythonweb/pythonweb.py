@@ -25,9 +25,7 @@ def index() -> rx.Component:
 
 app = rx.App(
     style=styles.BASE_STYLES,
-    stylesheets=[
-        "https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Montserrat:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap"
-    ],
+    stylesheets=styles.STYLESHEETS,
 )
 app.add_page(index,
               title="Iker Echeverria - Software Engineer",
