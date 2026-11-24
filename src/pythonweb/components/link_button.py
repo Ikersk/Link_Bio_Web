@@ -2,14 +2,14 @@ import reflex as rx
 import pythonweb.styles.styles as styles
 
 
-def link_button(text: str,url: str) -> rx.Component:
+def link_button(text: str,url: str,image: str) -> rx.Component:
     return rx.link(
         rx.button(
             rx.hstack(
-                rx.icon(
-                    tag="arrow_big_right_dash",
-                    height=styles.Size.LARGE.value,
-                    width=styles.Size.EXTRA_LARGE.value,
+                rx.image(
+                    src=image,
+                    height=styles.Size.EXXXTRA_LARGE.value,
+                    width=styles.Size.EXXXTRA_LARGE.value,
                 ),
                 rx.vstack(
                     rx.text(text,style=styles.button_title_styles),

@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^test -d ~/\\.claude/plugins/reflex && echo reflex-claude-present \\|\\| true; test -d ~/\\.agents/skills/reflex-docs && echo reflex-skills-present \\|\\| true; npx --yes skills add reflex-dev/agent-skills$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

@@ -4,7 +4,11 @@ from pythonweb.styles.styles import Size
 from pythonweb.styles.colors import Color, TextColor
 def footer() -> rx.Component:
     return rx.hstack(
-        rx.image(src="favicon.ico", box_size="50px"),
+        rx.image(src="favicon.ico", 
+                 box_size="50px",
+                 height=Size.EXXXTRA_LARGE.value,
+                 width=Size.EXXXTRA_LARGE.value,
+                 ),
         rx.text(f"© {datetime.datetime.now().year} Iker Echeverria. All rights reserved.", 
         font_size=Size.MEDIUM.value, 
         color=TextColor.FOOTER.value),
