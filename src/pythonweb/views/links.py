@@ -1,44 +1,64 @@
 import reflex as rx
-from pythonweb.components import link_button
+from pythonweb.components.link_button import link_button
 from pythonweb.components.title import title
+from pythonweb.routes import Route
+from pythonweb import constants as const
 
 def links() -> rx.Component:
     return rx.vstack(
+        
+        title("Projectos"),
+        link_button("Projectos",
+            Route.PROJECTS.value,
+            "folder.svg",
+            is_external=False
+        ),
+        
         title("Links"),
-        link_button.link_button("Github",
-                                "https://github.com/Ikersk",
-                                "github.svg",
-                                ),
-        link_button.link_button("LinkedIn",
-                                "https://www.linkedin.com/in/iker-echeverr%C3%ADa/",
-                                "linkedin.svg",
-                                ),
-        link_button.link_button("X",
-                                "https://x.com/_Soulkun",
-                                "twtter.svg",
-                                ),
-        link_button.link_button("Instagram",
-                                "https://www.instagram.com/ikerech/",
-                                "instagram.svg",
-                                ),
+        link_button(
+            "Github",
+            const.GITHUB,
+            "github.svg",
+        ),
+        link_button(
+            "LinkedIn",
+            const.LINKEDIN,
+            "linkedin.svg",
+        ),
+        link_button(
+            "X",
+            const.XTWITTER,
+            "twtter.svg",
+        ),
+        link_button(
+            "Instagram",
+            const.INSTAGRAM,
+            "instagram.svg",
+        ),
+        
         title("Otros Links"),
-        link_button.link_button("Reflex Docs",
-                                "https://reflex.dev/docs/",
-                                "doc.svg",
-                                ),
-        link_button.link_button("Reflex GitHub",
-                                "https://github.com/reflex-dev/reflex",
-                                "github.svg",
-                                ),
+        link_button(
+            "Reflex Docs",
+            const.REFLEX_DOCS,
+            "doc.svg",
+        ),
+        link_button(
+            "Reflex GitHub",
+            const.REFLEX_GITHUB,
+            "github.svg",
+        ),
+        
         title("Contactos"),
-        link_button.link_button("Email",
-                                "mailto:iker.echeverria@gmail.com",
-                                "email.svg",
-                                ),
-        link_button.link_button("WhatsApp",
-                                "https://wa.me/34600000000",
-                                "whatsapp.svg",
-                                ),
+        link_button(
+            "Email",
+            const.EMAIL,
+            "email.svg",
+        ),
+        link_button(
+            "WhatsApp",
+            const.WHATSAPP,
+            "whatsapp.svg",
+        ),
         width="100%",
-        spacing="5",
+        spacing="3",
         )

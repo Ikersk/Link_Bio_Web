@@ -2,7 +2,8 @@ import reflex as rx
 import pythonweb.styles.styles as styles
 
 
-def link_button(text: str,url: str,image: str) -> rx.Component:
+
+def link_button(text: str,url: str,image: str,is_external: bool = True) -> rx.Component:
     return rx.link(
         rx.button(
             rx.grid(
@@ -19,7 +20,6 @@ def link_button(text: str,url: str,image: str) -> rx.Component:
                         style=styles.button_title_styles,
                         overflow_wrap="anywhere",
                         word_break="break-word",
-                        width="100%",
                         min_width="0",
                     ),
                     rx.text(
@@ -28,7 +28,6 @@ def link_button(text: str,url: str,image: str) -> rx.Component:
                         overflow="hidden",
                         text_overflow="ellipsis",
                         white_space="nowrap",
-                        width="100%",
                         min_width="0",
                     ),
                     spacing="0",
@@ -43,7 +42,7 @@ def link_button(text: str,url: str,image: str) -> rx.Component:
             ),
         ),
         href=url,
-        is_external=True,
+        is_external=is_external,
         width="100%"
     )
         

@@ -1,12 +1,17 @@
 import reflex as rx
 from pythonweb.styles import styles
 from pythonweb.styles.colors import Color, TextColor
+from pythonweb.routes import Route
+
 def navbar() -> rx.Component:
     return rx.hstack(
+        rx.link(
         rx.box(
             rx.text.span("Iker", color=Color.PRIMARY.value),
             rx.text.span(" Echeverria", color=Color.PRIMARY.value),
             style=styles.navbar_title_styles,
+        ),
+        href=Route.INDEX.value,
         ),
         position="sticky",
         bg=Color.CONTENT.value,

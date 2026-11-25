@@ -10,6 +10,6 @@ def info_text(title:str, body:str) -> rx.Component:
                     font_weight=FontWeight.BOLD.value,
                     color=colors.Color.PRIMARY.value,),
         body, 
-        font_size=styles.Size.MEDIUM.value
+        font_size=styles.Size.MEDIUM.value,
         )
     

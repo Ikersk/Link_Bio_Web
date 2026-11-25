@@ -5,18 +5,18 @@ from pythonweb.components.info_text import info_text
 from pythonweb.styles.colors import TextColor
 import pythonweb.styles.colors as style
 from pythonweb.styles.fonts import FontFamily, FontWeight
+from pythonweb import constants as const
 
-
-def header() -> rx.Component:
+def header(details: bool=True) -> rx.Component:
         return rx.vstack(
                 rx.hstack(
                         rx.avatar(fallback="IE",
-                                size="8",
+                                size="9",
                                 variant="solid",
                                 color_scheme="teal",
                                 radius="small",
                                 src="foto.jpeg",
-                                padding="1px",
+                                padding="0px",
                                 border="2px solid",
                                 border_color=style.Color.PRIMARY.value
                                 ),
@@ -40,41 +40,46 @@ def header() -> rx.Component:
                                         overflow_wrap="anywhere",
                                         word_break="break-word"),
                                 rx.hstack(
-                                link_icon("https://www.linkedin.com/in/iker-echeverria/", style.Color.PRIMARY.value, "linkedin.svg"),
-                                link_icon("https://github.com/iker-echeverria", style.Color.PRIMARY.value, "github.svg"),
-                                link_icon("https://www.instagram.com/iker.echeverria/", style.Color.PRIMARY.value, "instagram.svg"),
-                                link_icon("https://twitter.com/Ikersk", style.Color.PRIMARY.value, "twtter.svg"),
+                                link_icon(const.LINKEDIN, style.Color.PRIMARY.value, "linkedin.svg"),
+                                link_icon(const.GITHUB, style.Color.PRIMARY.value, "github.svg"),
+                                link_icon(const.INSTAGRAM, style.Color.PRIMARY.value, "instagram.svg"),
+                                link_icon(const.XTWITTER, style.Color.PRIMARY.value, "twtter.svg"),
                                 spacing="3",
                                 ),
-                        spacing="1",
+                        spacing="0",
                         width="100%",
                         min_width="0",
                         ),
                         spacing="5",            
                         width="100%",
                 ),
-                rx.flex(info_text("+2 ", "Años de experiencia"),
-                        rx.spacer(),
-                        info_text("+2 ", "Años de experiencia"),
-                        rx.spacer(),
-                        info_text("+2 ", "Años de experiencia"),
-                        width="100%",
-                        padding_y=styles.Size.SMALL.value,
-                        gap=styles.Size.DEFAULT.value,
-                        flex_wrap="wrap",
-                
+                rx.cond(
+                        details,
+                        rx.box(
+                        rx.flex(
+                                info_text("+2 ", "Años de experiencia"),
+                                rx.spacer(),
+                                info_text("+2 ", "Años de experiencia"),
+                                rx.spacer(),
+                                info_text("+2 ", "Años de experiencia"),
+                                width="100%",
+                                padding_y=styles.Size.SMALL.value,
+                                gap=styles.Size.DEFAULT.value,
+                                flex_wrap="wrap",
                 ),
-                
-                rx.text("""Software Engineer lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet, 
-                        consectetur adipiscing elitSoftware Engineer lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet, 
-                        consectetur adipiscing elit. Software Engineer lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet, 
-                        consectetur adipiscing elit. Software Engineer lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet, 
-                        consectetur adipiscing elit""",
-                        size="2", 
+                rx.text("""Software Engineer student with a passion for technology and programming. 
+                        I have experience in web development, data analysis, and software engineering. 
+                        I am constantly learning and improving my skills to stay up-to-date with the latest technologies 
+                        and trends in the industry.""",
+                        font_size=styles.Size.MEDIUM.value,
                         color=TextColor.BODY.value,
                         text_align="justify",
+                        padding_y=styles.Size.MEDIUM.value,
+                        width="100%",
                         ),
-                        spacing="5",
                         width="100%",
                         padding_y=styles.Size.SMALL.value,
                 )
+                ),
+                width="100%",
+        )
