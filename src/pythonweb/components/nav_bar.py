@@ -2,6 +2,8 @@ import reflex as rx
 from pythonweb.styles import styles
 from pythonweb.styles.colors import Color, TextColor
 from pythonweb.routes import Route
+from pythonweb.components.ant_desing_components import antfloatbutton
+import pythonweb.constants as constants
 
 def navbar() -> rx.Component:
     return rx.hstack(
@@ -13,6 +15,14 @@ def navbar() -> rx.Component:
         ),
         href=Route.INDEX.value,
         ),
+        antfloatbutton(
+            icon=rx.image(
+                src=rx.asset("black_github.svg"),
+                width="1.5em",
+                height="1.5em",
+            ),
+            href=constants.GITHUB,
+            ),
         position="sticky",
         bg=Color.CONTENT.value,
         width="100%",
