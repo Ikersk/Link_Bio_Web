@@ -27,6 +27,9 @@ BASE_STYLES = {
     "font_family": fonts.FontFamily.DEFAULT.value,
     "background_color": colors.Color.BACKGROUND.value,
     "box_sizing": "border-box",
+    "a[href*='reflex.dev']": {
+            "display": "none !important",
+        },
     rx.button: {
         "width": "100%",
         "height": "100%",
