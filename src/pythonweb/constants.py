@@ -5,8 +5,6 @@ INSTAGRAM = "https://www.instagram.com/ikerech/"
 GITHUB = "https://github.com/Ikersk"
 XTWITTER = "https://x.com/_Soulkun"
 
-REFLEX_DOCS = "https://reflex.dev/docs/"
-REFLEX_GITHUB = "https://github.com/reflex-dev/reflex"
 EMAIL = "mailto:iker.echeverria@gmail.com"
 WHATSAPP = "https://wa.me/34600000000"
 

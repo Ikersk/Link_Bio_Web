@@ -36,18 +36,6 @@ def links() -> rx.Component:
             "instagram.svg",
         ),
         
-        title("Otros Links"),
-        link_button(
-            "Reflex Docs",
-            const.REFLEX_DOCS,
-            "doc.svg",
-        ),
-        link_button(
-            "Reflex GitHub",
-            const.REFLEX_GITHUB,
-            "github.svg",
-        ),
-        
         title("Contactos"),
         link_button(
             "Email",
