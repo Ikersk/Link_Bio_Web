@@ -1,33 +1,38 @@
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-
 cd "$PROJECT_ROOT"
 
-if [ ! -f "$PROJECT_ROOT/pyproject.toml" ]; then
-    echo "Error: No se encontró pyproject.toml en $PROJECT_ROOT" >&2
+if ! command -v uv >/dev/null 2>&1; then
+    echo "Error: uv no está instalado o no está disponible en PATH." >&2
     exit 1
 fi
 
-# Update uv.
-uv self update
+if [[ ! -f "$PROJECT_ROOT/pyproject.toml" || ! -f "$PROJECT_ROOT/uv.lock" ]]; then
+    echo "Error: pyproject.toml y uv.lock deben existir en $PROJECT_ROOT." >&2
+    exit 1
+fi
 
-# Sync and update project dependencies.
-uv sync --upgrade
+export REFLEX_API_URL="${REFLEX_API_URL:-https://link-bio-web.onrender.com}"
 
-# Initialize the Reflex project if needed.
-uv run reflex init
+# Install the exact locked runtime dependencies for a reproducible CI build.
+uv sync --locked --no-dev
 
-# Export the production frontend as a zip archive.
-rm -f frontend.zip
-REFLEX_API_URL=https://link-bio-web.onrender.com uv run reflex export --frontend-only --env prod --zip-dest-dir "$PROJECT_ROOT"
+# Export the static frontend; Reflex writes it to .web/build/client.
+uv run --locked reflex export --frontend-only --env prod --no-zip
 
-# Extract the frontend into the public directory.
-rm -rf public
-mkdir -p public
-unzip -q -o frontend.zip -d public
+CLIENT_BUILD_DIR="$PROJECT_ROOT/.web/build/client"
+if [[ ! -d "$CLIENT_BUILD_DIR" ]]; then
+    echo "Error: Reflex no generó el frontend esperado en $CLIENT_BUILD_DIR." >&2
+    exit 1
+fi
 
-# Remove the temporary frontend archive.
-rm -f frontend.zip
+# Stage the output so a failed export or copy does not erase the existing public directory.
+OUTPUT_DIR="$(mktemp -d "$PROJECT_ROOT/.public-build.XXXXXX")"
+trap 'rm -rf "$OUTPUT_DIR"' EXIT
+cp -a "$CLIENT_BUILD_DIR/." "$OUTPUT_DIR/"
+
+rm -rf "$PROJECT_ROOT/public"
+mv "$OUTPUT_DIR" "$PROJECT_ROOT/public"
