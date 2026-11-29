@@ -8,5 +8,5 @@ config = rx.Config(
         rx.plugins.TailwindV4Plugin(),
         rx.plugins.RadixThemesPlugin(),
     ],
-    cors_allowed_origins=["https://iker-web-public.vercel.app"]
+    cors_allowed_origins=["https://iker-web-public.vercel.app"] # Conexion permitida al frontend de Vercel
 )
