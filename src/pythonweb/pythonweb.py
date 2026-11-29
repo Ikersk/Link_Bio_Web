@@ -2,11 +2,10 @@ import reflex as rx
 import pythonweb.styles.styles as styles
 from src.pythonweb.pages.index import index
 from src.pythonweb.pages.projects import projects
-
-class State(rx.State):
-    """Define your app state here."""
+from pythonweb.api.api import hello, fastapi_app
 
 app = rx.App(
+    api_transformer=fastapi_app,
     style=styles.BASE_STYLES,
     stylesheets=styles.STYLESHEETS,
     head_components=[

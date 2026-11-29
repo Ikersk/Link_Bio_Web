@@ -6,6 +6,13 @@ from pythonweb.components.footer import footer
 import pythonweb.styles.styles as styles
 import pythonweb.utils as utils
 from pythonweb.routes import Route
+from pythonweb.api.api import hello
+
+class IndexState(rx.State):
+
+    @rx.var
+    async def say_hello(self) -> str:
+        return await hello()
 
 @rx.page(
     route=Route.INDEX.value,
@@ -19,6 +26,7 @@ def index() -> rx.Component:
         navbar(),
         rx.center(
             rx.vstack(
+                rx.text(IndexState.say_hello),
                 header(),  
                 links(),
                 max_width=styles.MAX_WIDTH,
