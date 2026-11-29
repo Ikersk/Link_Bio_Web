@@ -22,7 +22,7 @@ uv run reflex init
 
 # Export the production frontend as a zip archive.
 rm -f frontend.zip
-uv run reflex export --frontend-only --env prod --zip-dest-dir "$PROJECT_ROOT"
+REFLEX_API_URL=https://link-bio-web.onrender.com uv run reflex export --frontend-only --env prod --zip-dest-dir "$PROJECT_ROOT"
 
 # Extract the frontend into the public directory.
 rm -rf public
