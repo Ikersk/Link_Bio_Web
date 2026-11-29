@@ -39,6 +39,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No hay cambios nuevos en public/"
           else
-            git commit -m "chore: build frontend [skip ci]"
+            git commit -m "chore: build frontend"
             git push
           fi
