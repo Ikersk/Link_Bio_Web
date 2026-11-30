@@ -4,6 +4,7 @@ LINKEDIN = "https://www.linkedin.com/in/iker-echeverr%C3%ADa/"
 INSTAGRAM = "https://www.instagram.com/ikerech/"
 GITHUB = "https://github.com/Ikersk"
 XTWITTER = "https://x.com/_Soulkun"
+REPO = "https://github.com/Ikersk/Link_Bio_Web"
 
 EMAIL = "mailto:iker.echeverria@gmail.com"
 WHATSAPP = "https://wa.me/34600000000"
