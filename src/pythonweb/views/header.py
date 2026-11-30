@@ -7,6 +7,7 @@ import pythonweb.styles.colors as style
 from pythonweb.styles.fonts import FontFamily, FontWeight
 from pythonweb import constants as const
 
+
 def header(details: bool=True) -> rx.Component:
         return rx.vstack(
                 rx.hstack(
