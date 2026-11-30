@@ -18,7 +18,9 @@ SITE_URL = "https://iker-web-public.vercel.app"
 INDEX_URL = f"{SITE_URL}/"
 PROJECTS_URL = f"{SITE_URL}/projects/"
 PREVIEW_IMAGE_URL = f"{SITE_URL}/foto.jpeg"
+
 LAYOUT_STYLESHEET = "/layout.css"
+STYLE_CSS = "css/styles.css"
 
 GOOGLE_FONT_STYLESHEETS = (
     "https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap",
