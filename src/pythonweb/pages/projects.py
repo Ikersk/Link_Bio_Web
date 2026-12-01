@@ -23,7 +23,7 @@ def projects() -> rx.Component:
             rx.vstack(
                 github_badge(),
                 header(details=False),  
-                projects_links(),
+                projects_links(featured_info=PageState.featured_info),
                 max_width=styles.MAX_WIDTH,
                 width="100%",
                 padding_x=styles.Size.SMALL.value,
@@ -33,5 +33,5 @@ def projects() -> rx.Component:
             ),
         ),
         footer(),
-        on_mount=PageState.check_github
+        on_mount=[PageState.check_github, PageState.featured_links]
     )
