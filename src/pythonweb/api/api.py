@@ -21,7 +21,7 @@ async def repo() -> str:
     return const.REPO
 
 @fastapi_app.get("/github-status/{user}", response_model=GithubActivity)
-async def get_github_status(user: str):
+async def get_github_status(user: str) -> GithubActivity:
     return await GITHUB_API.get_activity(user)
 
 @fastapi_app.get("/featured", response_model=list[Featured])
