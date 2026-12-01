@@ -31,7 +31,7 @@ def navbar() -> rx.Component:
             styles.Size.DEFAULT.value,
             styles.Size.DEFAULT.value,
         ],
-        padding_y=styles.Size.MEDIUM.value,
+        padding_y=styles.Size.SMALL.value,
         z_index="1000",
         top=0,
     )

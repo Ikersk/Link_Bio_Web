@@ -17,6 +17,11 @@ def github_badge() -> rx.Component:
                     colors.Color.SECONDARY.value,
                 ),
                 flex_shrink="0",
+                class_name=rx.cond(
+                    PageState.github_status.is_active,
+                    "blink",
+                    "",
+                )
             ),
             rx.text(
                 PageState.github_status.label,
@@ -41,5 +46,5 @@ def github_badge() -> rx.Component:
         background_color=colors.Color.CONTENT.value,
         color=colors.TextColor.BODY.value,
         text_decoration="none",
-        width="22%"
+        width="22%",
     )

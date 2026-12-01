@@ -20,6 +20,7 @@ class Size(Enum):
 STYLESHEETS = [
     const.LAYOUT_STYLESHEET,
     *const.GOOGLE_FONT_STYLESHEETS,
+    const.STYLE_CSS,
 ]
 
 #Styles
