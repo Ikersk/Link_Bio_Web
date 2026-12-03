@@ -1,48 +1,73 @@
 import reflex as rx
 import pythonweb.styles.styles as styles
+from pythonweb.styles.colors import Color
 
 
-
-def link_button(text: str,url: str,image: str,is_external: bool = True) -> rx.Component:
-    return rx.link(
-        rx.button(
-            rx.grid(
-                rx.image(
-                    src=image,
-                    alt=f"Icono de {text}",
-                    height=styles.Size.EXXXTRA_LARGE.value,
-                    width=styles.Size.EXXXTRA_LARGE.value,
-                    flex_shrink="0",
-                ),
-                rx.vstack(
-                    rx.text(
-                        text,
-                        style=styles.button_title_styles,
-                        overflow_wrap="anywhere",
-                        word_break="break-word",
-                        min_width="0",
-                    ),
-                    rx.text(
-                        url,
-                        style=styles.button_body_styles,
-                        overflow="hidden",
-                        text_overflow="ellipsis",
-                        white_space="nowrap",
-                        min_width="0",
-                    ),
-                    spacing="0",
-                    margin="0",
-                    min_width="0",
-                    width="100%",
-                ),
-                width="100%",
-                align="center",
-                columns="64px minmax(0, 1fr)",
-                column_gap=styles.Size.DEFAULT.value,
-            ),
+def link_button(
+    text: str,
+    url: str,
+    image: str,
+    is_external: bool = True,
+    preview_image: str | None = None,
+) -> rx.Component:
+    button_content = rx.grid(
+        rx.image(
+            src=image,
+            alt=f"Icono de {text}",
+            height=styles.Size.EXXXTRA_LARGE.value,
+            width=styles.Size.EXXXTRA_LARGE.value,
+            flex_shrink="0",
         ),
+        rx.vstack(
+            rx.text(
+                text,
+                style=styles.button_title_styles,
+                overflow_wrap="anywhere",
+                word_break="break-word",
+                min_width="0",
+            ),
+            rx.text(
+                url,
+                style=styles.button_body_styles,
+                overflow="hidden",
+                text_overflow="ellipsis",
+                white_space="nowrap",
+                min_width="0",
+            ),
+            spacing="0",
+            margin="0",
+            min_width="0",
+            width="100%",
+        ),
+        width="100%",
+        align="center",
+        columns="64px minmax(0, 1fr)",
+        column_gap=styles.Size.DEFAULT.value,
+    )
+
+    if preview_image is not None:
+        button = rx.vstack(
+            rx.image(
+                src=preview_image,
+                alt=f"Imagen de {text}",
+                width="100%",
+                border_radius="20px 20px 0 0",
+                border="2px solid",
+                border_color=Color.PRIMARY.value,
+            ),
+            rx.button(
+                button_content,
+                border_radius="0 0 1em 1em",
+            ),
+            width="100%",
+            spacing="0",
+        )
+    else:
+        button = rx.button(button_content)
+
+    return rx.link(
+        button,
         href=url,
         is_external=is_external,
-        width="100%"
+        width="100%",
     )
-        
