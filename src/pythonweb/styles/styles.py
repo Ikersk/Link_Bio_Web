@@ -5,7 +5,7 @@ import pythonweb.styles.colors as colors
 import pythonweb.styles.fonts as fonts
 
 #constants
-MAX_WIDTH = "750px"
+MAX_WIDTH = "800px"
 
 #sizes for spacing
 class Size(Enum):

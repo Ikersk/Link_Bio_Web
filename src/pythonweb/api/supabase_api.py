@@ -20,7 +20,7 @@ class SupabaseAPI:
     def featured(self) -> list[Featured]:
 
         response = self.supabase.table(
-            "Destacado").select("*").order("init_date", desc=True).limit(2).execute()
+            "Destacado").select("*").order("init_date").limit(4).execute()
 
         featured_data = []
 
@@ -33,5 +33,4 @@ class SupabaseAPI:
                         url=featured_item["url"]
                     )
                 )
-
         return featured_data
