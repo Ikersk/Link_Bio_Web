@@ -33,5 +33,4 @@ class SupabaseAPI:
                         url=featured_item["url"]
                     )
                 )
-        print("Featured data:", featured_data)
         return featured_data
